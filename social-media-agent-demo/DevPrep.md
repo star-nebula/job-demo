@@ -7,12 +7,12 @@
 
 ## 一、需求追溯矩阵
 
-把招聘 JD 的每条要求映射到 TaskList 的具体任务。
+把项目目标能力要求映射到 TaskList 的具体任务。
 **原则：有要求没任务的 → 补；有任务没要求的 → 砍或标记为演示辅助。**
 
-### 1.1 职责要求 → 任务映射
+### 1.1 能力要求 → 任务映射
 
-| JD 职责 | 关键词 | TaskList 对应 | 状态 |
+| 能力项 | 关键词 | TaskList 对应 | 状态 |
 |---------|--------|--------------|------|
 | 从零搭建Agent系统 | 任务规划 | 阶段三 Step 3 Supervisor 路由+追问 | OK |
 | | 工具调用 | 阶段四 全部 | OK |
@@ -31,33 +31,33 @@
 | | **有归因** | — | **缺，见补丁 P2** |
 | | **有回归测试** | — | **缺，见补丁 P2** |
 
-### 1.2 能力要求 → 映射
+### 1.2 技术栈能力 → 映射
 
-| JD 能力要求 | 映射方式 | 状态 |
+| 技术能力要求 | 映射方式 | 状态 |
 |------------|---------|------|
 | Python 后端开发 | demo 代码本身 | OK |
 | Agent/LLM 框架经验 | LangChain + LangGraph | OK |
-| Claude Code/Codex 日常使用 | 开发过程使用 AI 编程工具，文档记录 | 过程项，见 §7.2 |
+| AI 编程工具使用 | 开发过程使用 AI 编程工具，文档记录 | 过程项，见 7.2 |
 | Agent 系统全链路搭建 | 阶段三 + 四 | OK |
-| AI Engineering Loop | 开发日志体现拆→执行→看结果→定问题→改→再验证 | 过程项，见 §7.1 |
+| AI Engineering Loop | 开发日志体现拆→执行→看结果→定问题→改→再验证 | 过程项，见 7.1 |
 | Tool Use / Function Calling / MCP | 阶段四 @tool + MCP server | OK |
 | RAG 实操经验 | 阶段二 | OK |
 
 ### 1.3 加分项 → 映射
 
-| JD 加分项 | 映射方式 | 状态 |
+| 加分项 | 映射方式 | 状态 |
 |----------|---------|------|
 | 海外社媒获客项目 | demo 本身就是 | OK |
 | 多 Agent 协作 | 阶段三 Supervisor 模式 | OK |
-| Claude Code/Codex 工作流展示 | 文档 + 开发日志 | 过程项，见 §7.2 |
+| AI 编程工具工作流展示 | 文档 + 开发日志 | 过程项，见 7.2 |
 
-### 1.4 TaskList 中无 JD 映射的任务（防膨胀检查）
+### 1.4 TaskList 中无能力映射的任务（防膨胀检查）
 
 | TaskList 任务 | 定性 | 处理 |
 |--------------|------|------|
-| 阶段五 Streamlit UI | 演示辅助，JD 未要求 UI | 保留，时间控制 30min，不美化 |
-| 阶段六 Mermaid 架构图 | 文档辅助 | 保留，面试展示用 |
-| 阶段六 design.md 踩坑节 | 文档辅助 | 保留，面试讲述用 |
+| 阶段五 Streamlit UI | 演示辅助，原始需求未要求 UI | 保留，时间控制 30min，不美化 |
+| 阶段六 Mermaid 架构图 | 文档辅助 | 保留，演示展示用 |
+| 阶段六 design.md 踩坑节 | 文档辅助 | 保留，技术交流用 |
 
 **结论：没有纯浪费的任务，但有 3 个「演示辅助」需控制投入，不在上面死磕。**
 
@@ -67,7 +67,7 @@
 
 ### P1：记忆机制补强（挂在阶段三 Step 1）
 
-**问题**：TaskList 只提"加一个记忆字段"，面试官追问"你的记忆机制怎么设计的"会接不住。
+**问题**：TaskList 只提"加一个记忆字段"，被问"你的记忆机制怎么设计的"会接不住。
 
 **补丁**：在 AgentState 中显式定义两层记忆：
 
@@ -76,13 +76,13 @@ short_term_memory:   当前会话的完整 messages（LangGraph 自动维护）
 cross_agent_memory:  跨 Agent 共享的"工作笔记"，每个 Agent 执行后写入摘要
 ```
 
-**Demo 展示点**：用户先说"我叫张三"，再说"帮我写帖子" → ContentAgent 生成的帖子中引用了"张三"这个名字（证明跨轮记忆生效）。
+**展示点**：用户先说"我叫张三"，再说"帮我写帖子" → ContentAgent 生成的帖子中引用了"张三"这个名字（证明跨轮记忆生效）。
 
 **验收**：两轮对话中，第二轮输出包含第一轮的信息。
 
 ### P2：评测体系补强（挂在阶段五 Step 1）
 
-**问题**：JD 要求"有归因有回归测试"，TaskList 只有 3 个一次性 pass/fail Case。
+**问题**：需求要求"有归因有回归测试"，TaskList 只有 3 个一次性 pass/fail Case。
 
 **补丁**：
 
@@ -111,7 +111,7 @@ cross_agent_memory:  跨 Agent 共享的"工作笔记"，每个 Agent 执行后�
 
 ### 3.2 这个 Demo 不做什么（防膨胀红线）
 
-| 不做 | 原因 | 面试问起怎么答 |
+| 不做 | 原因 | 被问起怎么答 |
 |-----|------|--------------|
 | 不接真实社媒 API（Twitter/Meta） | demo 不需要真实数据，模拟即可 | "生产环境用各平台官方 API，demo 用模拟数据降低复杂度" |
 | 不做用户认证 / 多租户 | 非 Agent 能力考点 | "认证是基础设施层，和 Agent 能力正交" |
@@ -126,7 +126,7 @@ cross_agent_memory:  跨 Agent 共享的"工作笔记"，每个 Agent 执行后�
 
 开发过程中想加新功能时，对照以下三条判断：
 
-1. **这个功能对应 JD 哪条要求？** → 查 §1 追溯矩阵，没有对应 → 砍
+1. **这个功能对应哪个核心能力需求？** → 查 1.1 追溯矩阵，没有对应 → 砍
 2. **不加这个功能，demo 演示路径能跑通吗？** → 能跑通 → 砍
 3. **加这个功能需要超过 30 分钟吗？** → 超过 → 砍或放到"未来扩展"
 
@@ -152,7 +152,7 @@ cross_agent_memory:  跨 Agent 共享的"工作笔记"，每个 Agent 执行后�
 | 工具调用(跨进程) | MCP server (搜索工具) | 全部 @tool | 用户确认，展示 MCP 理解 |
 | MCP SDK | mcp (Python) + langchain-mcp-adapters | — | 官方 SDK，与 LangChain 集成 |
 | UI | Streamlit | Gradio | TaskList 已定 |
-| 评测 | 纯 Python 脚本 + JSON 输出 | pytest | 简单直接，面试演示方便 |
+| 评测 | 纯 Python 脚本 + JSON 输出 | pytest | 简单直接，演示方便 |
 | 数据格式 | .txt (UTF-8) | PDF/DOCX | 省去解析报错 |
 | Python 版本 | 3.11+ | — | LangGraph 要求 |
 
@@ -170,7 +170,7 @@ cross_agent_memory:  跨 Agent 共享的"工作笔记"，每个 Agent 执行后�
 - `src/tools/mcp_client.py` — 用 `langchain-mcp-adapters` 把 MCP server 的工具加载为 LangChain tool
 - ContentAgent 绑定工具时，搜索工具来自 MCP，RAG 工具来自 @tool
 
-**面试话术**："`search_web` 走 MCP 协议，`get_knowledge` 和 `save_to_crm` 走 LangChain @tool。区别是：MCP 是跨进程的标准协议，@tool 是进程内函数装饰。生产环境外部工具都应该走 MCP，实现解耦。"
+**设计说明**："`search_web` 走 MCP 协议，`get_knowledge` 和 `save_to_crm` 走 LangChain @tool。区别是：MCP 是跨进程的标准协议，@tool 是进程内函数装饰。生产环境外部工具都应该走 MCP，实现解耦。"
 
 ---
 
@@ -203,7 +203,7 @@ cross_agent_memory:  跨 Agent 共享的"工作笔记"，每个 Agent 执行后�
 | # | 验收条件 | 验证方式 |
 |---|---------|---------|
 | 3.1 | State 定义完整 | AgentState 含 messages, current_agent, intermediate_steps, cross_agent_memory |
-| 3.2 | 三个 Agent Prompt 到位 | 每个 Prompt 包含对应 JD 要求的关键指令 |
+| 3.2 | 三个 Agent Prompt 到位 | 每个 Prompt 包含对应需求的关键指令 |
 | 3.3 | Supervisor 路由正确 | "写帖子"→content, "多少钱我想买"→sales, "回复评论"→social |
 | 3.4 | Supervisor 能追问 | "帮帮我" → 返回追问而非直接路由 |
 | 3.5 | Graph 循环工作 | Agent 执行后返回 Supervisor，不直接结束 |
@@ -271,7 +271,7 @@ python eval.py
 4. 输出帖子内容，包含"根据《产品手册》..."的引用
 5. 展开链路追踪：完整 JSON 轨迹可见
 
-**面试官关注点**：RAG 能不能查准、Agent 能不能引用来源而不是编造。
+**关注点**：RAG 能不能查准、Agent 能不能引用来源而不是编造。
 
 ### 幕二：销售线索 + CRM + 跨 Agent 记忆
 
@@ -284,7 +284,7 @@ python eval.py
 4. 控制台打印：`Tool called: save_to_crm`
 5. 输出中引用了"张三"这个名字（证明跨轮记忆生效）
 
-**面试官关注点**：工具调用、线索识别、记忆机制。
+**关注点**：工具调用、线索识别、记忆机制。
 
 ### 幕三：MCP 工具调用（加分展示）
 
@@ -296,7 +296,7 @@ python eval.py
 3. 控制台打印：`Tool called: search_web (MCP)`
 4. 输出包含模拟的行业趋势文本
 
-**面试官关注点**：MCP 理解、工具链路完整性。
+**关注点**：MCP 理解、工具链路完整性。
 
 ### 幕四：评测体系（数据说话）
 
@@ -315,9 +315,9 @@ python eval.py --regression
 → 对比上次结果：Case 2 从 FAIL → PASS
 ```
 
-**面试官关注点**：不是凭感觉说"效果不错"，有数据有归因。
+**关注点**：不是凭感觉说"效果不错"，有数据有归因。
 
-### 演示话术要点
+### 演示讲解要点
 
 | 幕 | 强调点 |
 |----|-------|
@@ -332,7 +332,7 @@ python eval.py --regression
 
 ### 7.1 AI Engineering Loop 体现
 
-JD 明确要求"跑过完整的 AI Engineering Loop"。开发过程中需保留以下痕迹（写入 design.md）：
+项目要求体现"跑过完整的 AI Engineering Loop"。开发过程中需保留以下痕迹（写入 design.md）：
 
 ```
 每次改 Prompt / 改代码时记录：
@@ -345,9 +345,9 @@ JD 明确要求"跑过完整的 AI Engineering Loop"。开发过程中需保留�
 
 **落地方式**：在 `design.md` 的"开发日志"节，至少记录 2-3 轮完整的 Loop。
 
-### 7.2 Claude Code / Codex 工作流
+### 7.2 AI 编程工具工作流
 
-JD 加分项要求"能展示你用 Claude Code / Codex 的真实工作流"。
+项目要求展示使用 AI 编程工具（Claude Code / Cursor / Codex）的真实工作流。
 
 **落地方式**：
 - 开发过程使用 AI 编程工具（Claude Code / Cursor / Codex）
@@ -385,4 +385,4 @@ JD 加分项要求"能展示你用 Claude Code / Codex 的真实工作流"。
 ---
 
 > 本文档版本：v1.0 | 日期：2026-07-01
-> 技术决策有变更时，更新 §4 锁定表并在 .memory/context/decisions.md 记录原因。
+> 技术决策有变更时，更新 4 锁定表并在 .memory/context/decisions.md 记录原因。

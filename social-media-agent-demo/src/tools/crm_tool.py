@@ -3,7 +3,7 @@
 技术说明：
   - 使用 Python 全局字典模拟 CRM 数据库（生产环境替换为 PostgreSQL）
   - 仅 SalesAgent 可调用，实现工具权限隔离
-  - 面试展示点：save_to_crm 走 @tool（进程内函数装饰），
+  - 设计要点：save_to_crm 走 @tool（进程内函数装饰），
     search_web 走 MCP（跨进程标准协议），对比两种工具调用方式
 
 使用方式：

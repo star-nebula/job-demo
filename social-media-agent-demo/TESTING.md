@@ -33,7 +33,7 @@ cd social-media-agent-demo
 python tests/verify_phase1_2.py
 ```
 
-验收标准（DevPrep §1-§2）：
+验收标准（DevPrep 1-2）：
 - 项目文件结构完整
 - Graph 包含 Supervisor → Router → ContentAgent / SalesAgent
 - Supervisor 能正确分析用户意图并路由
@@ -49,7 +49,7 @@ python tests/verify_phase1_2.py
 python tests/verify_phase3.py
 ```
 
-验收标准（DevPrep §3）：
+验收标准（DevPrep 3）：
 - RAG 工具 `get_knowledge` 可调用
 - 返回结果包含文档来源信息
 - 检索结果与查询语义相关
@@ -65,7 +65,7 @@ python tests/verify_phase3.py
 python tests/verify_phase4.py
 ```
 
-验收标准（DevPrep §4）：
+验收标准（DevPrep 4）：
 - ContentAgent 能调用 `get_knowledge` 工具获取产品信息
 - SalesAgent 能调用 `get_knowledge` + `save_to_crm` 录入线索
 - MCP 工具 `search_web` 可被 ContentAgent 调用
@@ -81,7 +81,7 @@ python tests/verify_phase4.py
 python tests/verify_phase5.py
 ```
 
-验收标准（DevPrep §5）：
+验收标准（DevPrep 5）：
 - 评测脚本 `eval.py` 包含 3 个 Case
 - 支持归因诊断（路由错误 / 检索失败 / 生成偏差 / 工具未调用）
 - 支持回归测试（`--regression`）

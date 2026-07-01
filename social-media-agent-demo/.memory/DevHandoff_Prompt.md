@@ -6,7 +6,7 @@
 
 ## 项目背景
 
-我正在做一个面向招聘展示的 AI Agent demo 项目，目标公司是「乘峰出海」——一家用 AI Agent 服务出海企业的团队。招聘 JD 要求的核心能力包括：从零搭建 Agent 系统、RAG 检索、外部工具调用（含 MCP）、评测体系（有归因有回归）、AI Engineering Loop 工作方式、Claude Code/Codex 日常使用。
+我正在做一个 AI Agent demo 项目，核心能力包括：从零搭建 Agent 系统、RAG 检索、外部工具调用（含 MCP）、评测体系（有归因有回归）、AI Engineering Loop 工作方式。
 
 demo 的业务场景：**出海社媒获客矩阵 Agent**——一个 Supervisor 路由调度 ContentAgent（写帖子）、SocialAgent（回评论/识别线索）、SalesAgent（跟进/沉淀 CRM），配合 RAG 知识库 + 外部工具（搜索、CRM）的完整协作系统。
 
@@ -51,7 +51,7 @@ E:\BaiduSyncdisk\Project\job-demo\social-media-agent-demo\
 
 ## 关键规则
 
-1. **防膨胀**：新功能对照 DevPrep.md §3.3 三条规则——无 JD 映射砍、演示路径能跑通砍、超 30min 砍
+1. **防膨胀**：新功能对照 DevPrep.md §3.3 三条规则——无能力映射砍、演示路径能跑通砍、超 30min 砍
 2. **验收驱动**：每个阶段做完对照 DevPrep.md §5 验收标准打勾，全部通过才进下一阶段
 3. **AI Engineering Loop**：每次改 Prompt/代码时记录"拆→执行→看结果→定问题→改→验证"，写入 design.md
 4. **代码规范**：类型注解必写、@tool 的 docstring 必写（决定 Agent 是否调用）、snake_case

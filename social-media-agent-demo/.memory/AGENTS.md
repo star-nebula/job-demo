@@ -3,8 +3,8 @@
 ## 项目概述
 
 - **项目名称**：social-media-agent-demo
-- **目标**：面向招聘展示的 AI Agent demo（出海社媒获客矩阵 Agent 系统）
-- **演示对象**：乘峰出海（招聘方）
+- **目标**：AI Agent demo 项目（出海社媒获客矩阵 Agent 系统）
+- **定位**：面向技术展示，演示多 Agent 协作、RAG、MCP 等核心能力
 
 ## 技术栈
 

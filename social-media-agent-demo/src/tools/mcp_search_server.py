@@ -3,7 +3,7 @@
 技术说明：
   - 使用 mcp Python SDK 创建 MCP server
   - 暴露 search_web(query) 工具，返回模拟的行业趋势数据
-  - 面试展示点：搜索工具走 MCP 协议（跨进程标准），与 @tool（进程内）形成对比
+  - 设计要点：搜索工具走 MCP 协议（跨进程标准），与 @tool（进程内）形成对比
 
 启动方式：
     python src/tools/mcp_search_server.py

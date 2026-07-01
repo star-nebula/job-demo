@@ -6,7 +6,7 @@
 技术说明：
   - 使用 langchain-mcp-adapters 的 MultiServerMCPClient
   - 通过 stdio 传输与 MCP server 通信（子进程方式）
-  - 面试展示点：MCP 是跨进程标准协议，@tool 是进程内函数装饰，
+  - 设计要点：MCP 是跨进程标准协议，@tool 是进程内函数装饰，
     生产环境外部工具应走 MCP 实现解耦
 
 使用方式：

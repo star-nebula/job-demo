@@ -6,40 +6,11 @@
 
 ## 一、架构总览
 
-```mermaid
-graph TD
-    U[用户输入] --> S[Supervisor<br/>调度中心]
-    S -->|写帖子/文案| C[ContentAgent<br/>内容创作专家]
-    S -->|评论分析/回复| SO[SocialAgent<br/>社媒运营专家]
-    S -->|购买/价格/线索| SA[SalesAgent<br/>销售转化专家]
-    S -->|意图模糊| CL[Clarify<br/>追问节点]
+![系统架构总览](docs/diagrams/architecture-overview.png)
 
-    C --> RAG[(RAG 知识库)]
-    C --> MCP[MCP 搜索引擎]
-    SO --> RAG
-    SA --> RAG
-    SA --> CRM[(CRM 系统)]
+### RAG 混合检索 Pipeline
 
-    C --> S
-    SO --> S
-    SA --> S
-    CL --> END[结束]
-
-    subgraph RAG Pipeline
-        RAG --> BM25[BM25 关键词检索]
-        RAG --> VEC[向量语义检索]
-        BM25 --> HYBRID[混合检索<br/>权重 4:6]
-        VEC --> HYBRID
-        HYBRID --> RERANK[Reranker 重排序<br/>bge-reranker-base]
-        RERANK --> TOP3[Top-3 溯源结果]
-    end
-
-    subgraph 工具权限隔离
-        C -.->|✅ RAG + MCP| C
-        SO -.->|✅ 仅 RAG| SO
-        SA -.->|✅ RAG + CRM| SA
-    end
-```
+![RAG Pipeline 混合检索](docs/diagrams/rag-pipeline.png)
 
 **核心设计**：Supervisor 路由模式（非 ReAct 自由路由），一个"领导"带三个"兵"，每个 Agent 执行后必须返回 Supervisor 判断是否结束。工具权限隔离：ContentAgent 不调 CRM，SalesAgent 不调搜索。
 
@@ -53,7 +24,7 @@ graph TD
 | Agent 框架 | LangChain + LangGraph | StateGraph 可视化编排，add_conditional_edges 实现动态路由 |
 | Agent 模式 | Supervisor 路由 | 展示"任务规划"能力，路由可控，不会乱窜 |
 | Embedding | BAAI/bge-small-zh-v1.5 | 本地离线，中文效果好，CPU 可跑（< 100ms） |
-| 向量库 | Chroma（内存模式） | 轻量级，无需 Docker，面试官本地直接跑 |
+| 向量库 | Chroma（内存模式） | 轻量级，无需 Docker，本地直接跑 |
 | Reranker | BAAI/bge-reranker-base | 中文场景配套，CrossEncoder 精排 Top-3 |
 | 混合检索 | BM25 + 向量，权重 4:6 | "多少钱"命中"$49"靠 BM25 关键词匹配 |
 | 工具调用(进程内) | LangChain @tool | 原生 Function Calling，RAG 和 CRM 工具 |
@@ -195,7 +166,7 @@ social-media-agent-demo/
 
 ## 六、演示脚本
 
-详细演示脚本见 [DevPrep.md §六](DevPrep.md#六demo-演示脚本)，含四幕演示 + 面试话术要点。
+详细演示脚本见 [DevPrep.md 六](DevPrep.md#六demo-演示脚本)，含四幕演示 + 讲解要点。
 
 ---
 
