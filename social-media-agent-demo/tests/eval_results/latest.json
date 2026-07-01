@@ -1,0 +1,22 @@
+{
+  "timestamp": "2026-07-01T17:01:14.560846",
+  "passed": 3,
+  "total": 3,
+  "cases": {
+    "Case1": {
+      "name": "内容生成 + RAG 溯源",
+      "pass": true,
+      "failures": []
+    },
+    "Case2": {
+      "name": "线索识别 + CRM",
+      "pass": true,
+      "failures": []
+    },
+    "Case3": {
+      "name": "RAG 溯源",
+      "pass": true,
+      "failures": []
+    }
+  }
+}

@@ -1,0 +1,36 @@
+# ============================================================
+# social-media-agent-demo 依赖清单
+# 用途：出海社媒获客矩阵 Agent Demo
+# ============================================================
+
+# --- Agent 框架 ---
+langgraph>=0.2.0
+langchain>=0.3.0
+langchain-core>=0.3.0
+langchain-openai>=0.2.0
+
+# --- RAG / 检索 ---
+chromadb>=0.5.0
+sentence-transformers>=3.0.0
+langchain-community>=0.3.0
+langchain-text-splitters>=0.3.0
+langchain-huggingface>=0.1.0
+
+# --- 混合检索 (BM25) ---
+rank-bm25>=0.2.2
+
+# --- 重排序 (Reranker) ---
+# BAAI/bge-reranker-base 通过 sentence-transformers 的 CrossEncoder 加载
+
+# --- MCP 协议 ---
+mcp>=1.0.0
+langchain-mcp-adapters>=0.1.0
+
+# --- UI ---
+streamlit>=1.35.0
+
+# --- 环境变量 ---
+python-dotenv>=1.0.0
+
+# --- 工具库 ---
+# (Python 标准库足够，无需额外依赖)
