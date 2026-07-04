@@ -255,6 +255,7 @@ python src/tools/mcp_search_server.py
 
 # 终端2：启动 Streamlit
 streamlit run ui/app.py
+streamlit run ui/app.py --server.port 8505
 
 # 终端3：跑评测（演示用）
 python eval.py
