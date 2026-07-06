@@ -1,0 +1,93 @@
+# AI电商换装视频生成系统 — 配置文件
+# AI E-commerce Virtual Try-On & Video Generation Pipeline
+
+# 全局路径配置
+paths:
+  input_dir: "../job_data"
+  output_dir: "../output"
+  temp_dir: "../output/.temp"
+
+# 输入文件
+input:
+  product_image: "产品图.jpg"      # 产品平铺图 (T恤)
+  model_image: "AI模特.jpg"        # 模特全身照
+  reference_video: "模板视频.mp4"   # 参考视频（用于提取动作/运镜）
+
+# 输出规格 (匹配模板视频)
+output:
+  tryon_image: "tryon_result.jpg"
+  final_video: "final_showcase.mp4"
+  video_width: 720
+  video_height: 1280
+  video_fps: 25
+  video_duration: 10              # 目标时长(秒)
+  video_codec: "libx264"
+  video_crf: 18                   # 质量 (0-51, 越小越好)
+  audio_codec: "aac"
+  audio_bitrate: "128k"
+
+# 换装模型参数
+tryon:
+  model: "idm-vton"               # 当前仅支持 idm-vton (ComfyUI)
+  denoise: 1.0
+  steps: 30
+  cfg_scale: 7.5
+  guidance_scale: 2.0
+  target_size: [768, 1024]        # 换装输入尺寸
+
+# ComfyUI 配置
+comfyui:
+  host: "127.0.0.1"
+  port: 8188
+  workflow_file: "config/workflow_idm_vton.json"
+  timeout: 300                    # 单次请求超时(秒)
+
+# 视频生成参数
+video_gen:
+  provider: "seedance"            # seedance / jimeng
+  duration: 10                    # Seedance 建议 2~12 秒
+  resolution: "720p"              # 480p / 720p / 1080p
+  ratio: "9:16"                   # 9:16 / 16:9 / 1:1
+
+  # Seedance 特有参数
+  seedance:
+    model: "doubao-seedance-1.5-pro"
+    # 端点选择（实测 2026-07）：
+    #   /api/plan/v3 (Agent Plan)：Agent Plan 套餐 Key 在此端点可同时调用视频生成
+    #                               与视频理解，本项目 doubao-seedance-1.5-pro 实测可用
+    #   /api/v3 (标准端点)      ：标准 API Key（非 Agent Plan）使用此端点
+    # 默认 /api/plan/v3；若使用标准 Key，改为 /api/v3
+    base_url: "https://ark.cn-beijing.volces.com/api/plan/v3"
+    generate_audio: false
+    sample_count: 1
+    negative_prompt: "画面抖动, 突兀变焦, 镜头晃动, 变形, 扭曲, 低质量"
+    seed: -1
+
+# 视频理解模型配置（OpenAI 兼容接口）
+vision:
+  model: "doubao-seed-2.0-pro"    # 豆包 Seed 2.0 Pro 多模态理解模型
+  base_url: "https://ark.cn-beijing.volces.com/api/plan/v3"
+  num_frames: 12                 # 从模板视频中抽取的帧数，复杂运镜建议 12~16
+  max_tokens: 1000
+  temperature: 0.3
+
+# API 密钥
+# 支持两种写法：
+#   1. 直接填明文 key（简单但不安全，不建议提交到 Git）
+#   2. 填 ${ENV_VAR}，从环境变量读取（推荐）
+# 环境变量优先级高于本文件。
+api_keys:
+  # Seedance / 即梦视频生成 API Key
+  # 对应环境变量：JIMENG_API_KEY 或 ARK_API_KEY
+  jimeng: "${JIMENG_API_KEY}"
+
+  # 视觉模型 API Key（视频理解用）
+  # 对应环境变量：VISION_API_KEY
+  # 如未设置 VISION_API_KEY，会自动尝试使用 JIMENG_API_KEY / ARK_API_KEY
+  vision: "${VISION_API_KEY}"
+
+# 日志配置
+logging:
+  level: "INFO"                   # DEBUG / INFO / WARNING / ERROR
+  file: "../output/pipeline.log"
+  console: true

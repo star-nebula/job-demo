@@ -1,0 +1,68 @@
+# Prompt 模板库
+# 用于不同场景的文本提示词模板
+
+# 换装生成 Prompt
+tryon_prompts:
+  positive: >
+    A professional fashion photo of a {gender} Asian model wearing
+    {garment_description}, standing in full-body pose against clean white background,
+    hands in pockets, studio lighting, e-commerce product photography,
+    high quality, sharp focus on clothing details, vertical composition
+
+  negative: >
+    ugly, deformed, blurry, low quality, distorted anatomy,
+    bad proportions, extra limbs, watermark, text overlay,
+    cropped, out of frame, worst quality
+
+# 视频生成 Prompt
+video_prompts:
+  fashion_showcase: >
+    Professional e-commerce fashion showcase video.
+    Model slowly turning body to show clothing from different angles.
+    Subtle natural breathing motion. Soft cinematic lighting.
+    Clean white studio background. Vertical 9:16 format.
+    High quality, smooth motion.
+
+  dynamic_showcase: >
+    Dynamic fashion product video. Model showcasing clothing
+    with confident pose changes. Camera slowly zooms in on fabric details.
+    Professional studio setup. Smooth transitions.
+
+# 模板视频理解 Prompt
+video_analysis:
+  system: >
+    你是一位专业的 AI 视频提示词工程师，擅长分析时尚展示视频并生成用于 AI 图生视频的运动描述。
+
+  user_template: >
+    请分析这组来自同一段时尚展示视频的关键帧，并生成一段用于 AI 图生视频模型的运动描述 Prompt。
+
+    要求：
+    1. 描述人物的动作和姿态变化（如转身、微笑、整理衣服、自然呼吸等）
+    2. 描述运镜方式（如推进、拉远、环绕、平移、固定等）
+    3. 描述场景、光线和摄影风格
+    4. 整体用中文描述，关键词可夹杂英文
+    5. 只输出最终可用于视频生成的 prompt，不要解释
+
+    输出格式示例：
+    模特缓慢转身展示服装细节，自然的呼吸动作，双手自然下垂，镜头从胸部缓慢推进到腰部，
+    专业电商时尚摄影风格，柔和的工作室灯光，干净的白色背景，画面稳定流畅
+
+# 图像预处理预设
+image_presets:
+  product_crop:
+    # 产品图预处理：提取衣服区域
+    mode: "center_crop"
+    target_ratio: "1:1"
+    padding: 20
+
+  model_resize:
+    # 模特图预处理：适配换装模型输入
+    mode: "resize_with_pad"
+    target_size: [768, 1024]
+    maintain_aspect: true
+
+  output_format:
+    # 最终输出格式化
+    mode: "resize_exact"
+    target_size: [720, 1280]
+    background_color: "#FFFFFF"
