@@ -35,3 +35,7 @@ Thumbs.db
 # Local temp
 .temp/
 temp/
+
+# other
+job_data/
+
