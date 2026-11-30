@@ -120,9 +120,9 @@ PowerShell 示例:
 
     parser.add_argument(
         "--mode",
-        choices=["full", "tryon", "shotwise", "compose", "list-shots", "resume"],
+        choices=["full", "tryon", "shotwise", "compose", "list-shots", "resume", "demo"],
         default="full",
-        help="运行模式 (默认: full)",
+        help="运行模式 (默认: full；demo=离线演示，不调云 API)",
     )
 
     # 输入
@@ -358,6 +358,80 @@ def run_full(args, oss: OSSUploader) -> dict:
 
 
 # ----------------------------------------------------------------------
+# 离线演示模式（不调用任何云 API）
+# ----------------------------------------------------------------------
+def run_demo(args) -> dict:
+    """离线演示：用本地素材 + Pillow + ffmpeg 产出确定性演示视频。
+
+    不触发 OutfitAnyone / 万相 / OSS / FFmpeg 之外的任何网络调用，无需任何 Key：
+      Stage 1（Mock 换装）：把产品图缩略贴到模特图右下角，输出 tryon_result.jpg
+      Stage 2（Mock 视频）：用 ffmpeg 对换装图做缓慢推近，生成 6 秒演示视频
+    产出的文件与真实链路同名同目录，便于替换后直接对接。
+    """
+    import shutil
+    import subprocess
+
+    from PIL import Image
+
+    out_dir = Path(args.output_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+
+    logger.info("[DEMO] 离线演示模式：不调用 OutfitAnyone / 万相 / OSS")
+    logger.info("=" * 60)
+    logger.info("Stage 1: Mock 换装（模特图 + 产品图 合成）")
+    model_path = Path(args.model_image)
+    if not model_path.exists():
+        raise FileNotFoundError(f"缺少模特图: {model_path}")
+    base = Image.open(model_path).convert("RGB")
+    # 统一到 720x1280（竖屏），保持比例填充
+    tw, th = 720, 1280
+    ratio = max(tw / base.width, th / base.height)
+    base = base.resize((int(base.width * ratio), int(base.height * ratio)))
+    left = (base.width - tw) // 2
+    top = (base.height - th) // 2
+    base = base.crop((left, top, left + tw, top + th))
+
+    garment_path = Path(args.garment_image)
+    if garment_path.exists():
+        g = Image.open(garment_path).convert("RGB")
+        g.thumbnail((280, 280))
+        # 贴到右下角，白边
+        px, py = tw - g.width - 30, th - g.height - 40
+        base.paste(g, (px, py))
+        logger.info("已叠加产品图缩略: %s", garment_path.name)
+
+    tryon_path = Path(args.output) if args.output else (out_dir / "tryon_result.jpg")
+    base.save(tryon_path, quality=90)
+    logger.info("换装完成: %s (%dx%d)", tryon_path, tw, th)
+
+    logger.info("=" * 60)
+    logger.info("Stage 2: Mock 视频生成（ffmpeg 对换装图缓慢推近，6 秒）")
+    ffmpeg = shutil.which("ffmpeg")
+    if not ffmpeg:
+        raise RuntimeError("未找到 ffmpeg，请先安装并加入 PATH（演示视频合成需要）")
+    video_path = Path(args.output) if (args.output and args.output.endswith(".mp4")) else (out_dir / "final_showcase.mp4")
+    vf = (
+        "scale=720:1280,"
+        "zoompan=z='min(zoom+0.0012,1.25)':d=150:x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s=720x1280:fps=25,"
+        "format=yuv420p"
+    )
+    cmd = [
+        ffmpeg, "-y", "-loop", "1", "-i", str(tryon_path),
+        "-t", "6", "-vf", vf, "-c:v", "libx264", "-preset", "veryfast", "-crf", "24",
+        "-movflags", "+faststart", str(video_path),
+    ]
+    logger.info("执行: %s", " ".join(cmd))
+    subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    size_kb = video_path.stat().st_size // 1024 if video_path.exists() else 0
+    logger.info("视频完成: %s (%d KB)", video_path, size_kb)
+    return {
+        "status": "success",
+        "tryon_path": str(tryon_path),
+        "video_path": str(video_path),
+    }
+
+
+# ----------------------------------------------------------------------
 # 主入口
 # ----------------------------------------------------------------------
 def main():
@@ -373,22 +447,25 @@ def main():
     logger.info("=" * 60)
 
     try:
-        oss = create_oss_uploader()
-
-        if args.mode == "full":
-            result = run_full(args, oss)
-        elif args.mode == "tryon":
-            result = run_tryon(args, oss)
-        elif args.mode == "shotwise":
-            result = run_shotwise(args, oss)
-        elif args.mode == "compose":
-            result = run_compose(args)
-        elif args.mode == "list-shots":
-            result = run_list_shots(args)
-        elif args.mode == "resume":
-            result = run_resume(args, oss)
+        if args.mode == "demo":
+            # 离线演示：完全不触碰 OSS / 云 API
+            result = run_demo(args)
         else:
-            raise ValueError(f"未知模式: {args.mode}")
+            oss = create_oss_uploader()
+            if args.mode == "full":
+                result = run_full(args, oss)
+            elif args.mode == "tryon":
+                result = run_tryon(args, oss)
+            elif args.mode == "shotwise":
+                result = run_shotwise(args, oss)
+            elif args.mode == "compose":
+                result = run_compose(args)
+            elif args.mode == "list-shots":
+                result = run_list_shots(args)
+            elif args.mode == "resume":
+                result = run_resume(args, oss)
+            else:
+                raise ValueError(f"未知模式: {args.mode}")
 
         logger.info("=" * 60)
         logger.info("处理完成!")

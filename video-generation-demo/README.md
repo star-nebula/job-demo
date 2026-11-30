@@ -101,6 +101,50 @@ video-generation-demo/
 
 ## 快速开始
 
+### 0) 离线一键演示（无需任何 API Key / 云账号）
+
+`--mode demo` 不调用 OutfitAnyone / 万相 / OSS，用本地图片 + ffmpeg 产出确定性演示视频：
+
+```bat
+demo.cmd                                   :: = python main.py --mode demo
+```
+
+- Stage 1（Mock 换装）：把 `input/产品图.jpg` 缩略贴到 `input/AI模特.jpg` 右下角 → `output/tryon_result.jpg`
+- Stage 2（Mock 视频）：ffmpeg 对换装图缓慢推近 → `output/final_showcase.mp4`（6 秒）
+
+产物截图与演示视频：
+
+![换装成果](demo/media/01-tryon-result.png)
+![生成视频画面·前段](demo/media/02-showcase-frame.png)
+![生成视频画面·后段](demo/media/03-showcase-frame-late.png)
+
+演示视频（2 分 04 秒）：[`demo/media/vidsgen-demo.mp4`](demo/media/vidsgen-demo.mp4)
+
+### 0.1 容器（本地起得来 + 健康检查通过）
+
+```bat
+docker compose up --build          :: 容器内跑 demo 并保活，健康检查看 output/final_showcase.mp4
+docker compose ps                  :: 应显示 healthy
+docker compose down
+```
+
+> 需 ffmpeg：镜像内已通过 apt 安装。国内可加 `--build-arg APT_MIRROR=mirrors.tuna.tsinghua.edu.cn` 加速。
+
+### 0.2 公网发布（≤10 行，**未自动执行**）
+
+```text
+本 Demo 为批处理 CLI，无长期在线服务；如需公网展示，托管“演示产物”即可：
+1. 服务器装 nginx
+2. 上传 demo/media/vidsgen-demo.mp4 与 output/final_showcase.mp4
+3. nginx 静态目录指向它们，自动 HTTPS
+4. 访问 https://example.com/vidsgen-demo.mp4 直接播放
+```
+
+---
+
+## 快速开始（真实模式：接阿里云）
+
+
 ### 1. 环境准备
 
 ```powershell

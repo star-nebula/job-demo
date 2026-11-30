@@ -1,0 +1,16 @@
+name: vidsgen
+
+services:
+  demo:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - "test -f output/final_showcase.mp4 || exit 1"
+      interval: 20s
+      timeout: 5s
+      start_period: 30s
+      retries: 3
+    restart: unless-stopped
