@@ -34,7 +34,59 @@
 
 ---
 
-## 三、快速开始
+## 三、离线一键演示（无需 Key / 无需下载模型）
+
+演示模式 `DEMO_MODE=1` 用**确定性 Mock LLM**（`src/agents/mock_llm.py`）替换 DeepSeek，
+并跳过 RAG/MCP/CRM 的工具加载，因此不联网、不读 Key、不下载 embedding 模型即可跑通
+「Supervisor → Content/Social/Sales」整条链路（多轮 + 跨 Agent 记忆保留）。
+
+### 3.0.1 起 UI（一条命令）
+
+```bat
+demo.cmd            :: DEMO_MODE=1 起 Streamlit，默认 http://127.0.0.1:8601
+```
+
+首次需先建演示 venv：`python -m venv .venv-demo && .venv-demo\Scripts\pip install -r requirements-demo.txt`
+（`requirements-demo.txt` 只含 Mock 链路所需的最小依赖，不装 torch/chromadb）。
+
+### 3.0.2 跑演示脚本（三轮回放）
+
+```bat
+set DEMO_MODE=1
+.venv-demo\Scripts\python.exe scripts\demo_run.py   :: 依次跑 内容→社媒→销售 三轮，RC=0
+```
+
+三张实跑截图（内容生产 / 社媒运营 / 销售转化）：
+
+![内容生产](demo/media/01-content-agent.png)
+![社媒运营](demo/media/02-social-agent.png)
+![销售转化](demo/media/03-sales-agent.png)
+
+完整录屏（2 分 23 秒）：[`demo/media/glowlink-demo.mp4`](demo/media/glowlink-demo.mp4)，逐字稿 [`demo/media/transcript.md`](demo/media/transcript.md)
+
+### 3.0.3 容器（本地起得来 + 健康检查通过）
+
+```bat
+docker compose up --build
+curl.exe http://127.0.0.1:8501/_stcore/health     :: 返回 ok
+docker compose down
+```
+
+> 拉不到 docker.io 时：`docker build --build-arg BASE_IMAGE=docker.1ms.run/library/python:3.12-slim -t glowlink-demo .`
+
+### 3.0.4 公网发布（≤10 行，**未自动执行**）
+
+```text
+1. 服务器装 docker + compose 插件
+2. 拉本仓，docker compose up -d --build（DEMO_MODE=1 已内置）
+3. 前面挂 Caddy 反代 127.0.0.1:8501，自动 HTTPS：
+4.   example.com { reverse_proxy 127.0.0.1:8501 }
+5. caddy reload；curl https://example.com/_stcore/health 应为 ok
+```
+
+---
+
+## 三、快速开始（真实模式：接 DeepSeek）
 
 ### 3.1 环境准备
 

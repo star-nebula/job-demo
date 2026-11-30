@@ -39,6 +39,10 @@ from src.agents.prompts import (
 
 load_dotenv()
 
+# 演示模式：DEMO_MODE=1 时改用离线确定性 Mock LLM + 空工具集，
+# 无需 DeepSeek Key、无需下载 embedding/reranker 模型即可跑通整条链路。
+_DEMO_MODE = os.getenv("DEMO_MODE", "").strip().lower() in ("1", "true", "yes", "on", "mock", "offline")
+
 # ============================================================
 # LLM 基础配置
 # ============================================================
@@ -52,6 +56,9 @@ _LLM_CONFIG = {
 
 def _create_llm() -> ChatOpenAI:
     """创建基础 LLM 实例（无工具绑定，Supervisor 用）。"""
+    if _DEMO_MODE:
+        from src.agents.mock_llm import get_mock_llm
+        return get_mock_llm()  # type: ignore[return-value]
     return ChatOpenAI(**_LLM_CONFIG)
 
 
@@ -64,6 +71,9 @@ def _create_llm_with_tools(tools: list[BaseTool]) -> ChatOpenAI:
     Returns:
         绑定了工具的 ChatOpenAI 实例
     """
+    if _DEMO_MODE:
+        from src.agents.mock_llm import get_mock_llm
+        return get_mock_llm()  # type: ignore[return-value]
     llm = ChatOpenAI(**_LLM_CONFIG)
     if tools:
         return llm.bind_tools(tools)
@@ -335,6 +345,10 @@ def _get_agent_tools(agent_name: str) -> list[BaseTool]:
         该 Agent 可用的工具列表
     """
     tools: list[BaseTool] = []
+
+    # 演示模式：不加载 RAG/MCP/CRM（避免下载模型、起 MCP 子进程），Mock LLM 直接产出成品
+    if _DEMO_MODE:
+        return tools
 
     # 所有 Agent 都可以使用 RAG 工具
     tools.append(_init_rag_tool())

@@ -26,3 +26,6 @@ eval_results/*.json
 # OS
 .DS_Store
 Thumbs.db
+
+# 离线演示 venv（不入库）
+.venv-demo/

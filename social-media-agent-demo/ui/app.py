@@ -39,9 +39,11 @@ st.set_page_config(
 def init_system():
     """初始化 Graph 和知识库。"""
     from src.agents.graph import build_graph
-    from src.tools.rag_tool import ensure_knowledge_base_ready
 
-    ensure_knowledge_base_ready()
+    demo = os.getenv("DEMO_MODE", "").strip().lower() in ("1", "true", "yes", "on", "mock", "offline")
+    if not demo:
+        from src.tools.rag_tool import ensure_knowledge_base_ready
+        ensure_knowledge_base_ready()
     graph = build_graph()
     return graph
 

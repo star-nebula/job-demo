@@ -1,0 +1,9 @@
+# social-media-agent-demo 离线演示依赖（DEMO_MODE=1）
+# 只装跑通 Mock 链路所需的最小集合：不装 torch / sentence-transformers /
+# chromadb / langchain-community 等重型 RAG 依赖，容器与演示 venv 都更快。
+langgraph>=0.2.0
+langchain>=0.3.0
+langchain-core>=0.3.0
+langchain-openai>=0.2.0
+streamlit>=1.35.0
+python-dotenv>=1.0.0
