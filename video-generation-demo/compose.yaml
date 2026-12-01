@@ -5,6 +5,9 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
+      args:
+        BASE_IMAGE: ${VIDSGEN_BASE_IMAGE:-python:3.12-slim}
+        APT_MIRROR: ${VIDSGEN_APT_MIRROR:-deb.debian.org}
     healthcheck:
       test:
         - CMD-SHELL
