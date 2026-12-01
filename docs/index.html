@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>AI 演示集 · 多 Agent 社媒获客 &amp; 电商换装视频</title>
+<style>
+  :root{--bg:#0b0f19;--panel:#121826;--line:rgba(255,255,255,.12);--text:#e5e7eb;--dim:#9aa4b2;--a1:#f97316;--a2:#38bdf8;}
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,"Segoe UI","Microsoft YaHei",Roboto,Helvetica,Arial,sans-serif;line-height:1.7;}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 24px;}
+  header{padding:72px 0 36px;border-bottom:1px solid var(--line);}
+  .badge{display:inline-block;font-size:13px;color:var(--a2);border:1px solid var(--a2);border-radius:999px;padding:3px 12px;margin-bottom:18px;}
+  h1{font-size:40px;margin:0 0 14px;line-height:1.25;}
+  .lead{color:var(--dim);font-size:18px;max-width:820px;margin:0;}
+  section.part{padding:56px 0;border-bottom:1px solid var(--line);}
+  h2{font-size:28px;margin:0 0 8px;}
+  h3{font-size:20px;margin:32px 0 12px;}
+  p{color:var(--dim);}
+  .tag{font-size:13px;color:var(--a1);margin:0 0 18px;}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;}
+  figure{margin:0;}
+  figure img{width:100%;border-radius:12px;border:1px solid var(--line);display:block;}
+  figcaption{color:var(--dim);font-size:13px;margin-top:8px;}
+  video{width:100%;border-radius:12px;border:1px solid var(--line);display:block;}
+  pre{background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:10px;padding:16px;overflow:auto;color:var(--text);}
+  table{width:100%;border-collapse:collapse;font-size:15px;}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);}
+  th{color:var(--text);font-weight:600;}
+  td{color:var(--dim);}
+  a{color:var(--a2);}
+  footer{padding:40px 0 72px;color:var(--dim);font-size:14px;}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <div class="badge">AI 应用演示 · 全部离线 Mock 可复现</div>
+  <h1>AI 演示集：多 Agent 社媒获客 &amp; 电商换装视频</h1>
+  <p class="lead">本仓收录两个独立演示子项目，均可一键离线运行：不依赖真实大模型 Key、不调用云服务，
+  用确定性 Mock 与本地合成产出完整结果，便于评审快速上手。</p>
+</header>
+
+<section class="part wrap">
+  <h2>子项目一 · GlowLink 多 Agent 社媒获客</h2>
+  <p class="tag">Supervisor 路由 → 内容创作 / 社媒运营 / 销售转化 三个专家 Agent</p>
+  <p>一个中国企业出海获客场景：用户提出需求，Supervisor 判断该交给哪个专家，各专家产出可直接使用的
+  帖子、评论回复与销售话术，并保留跨轮记忆。演示模式用 <code>DEMO_MODE=1</code> 的 Mock LLM 替换真实模型，
+  跳过 RAG/MCP/CRM 加载，三轮对话全程可复现。</p>
+
+  <div class="grid" style="margin-top:20px;">
+    <figure><img src="media/social-01-content.png" alt="内容创作 Agent"/><figcaption>① 内容创作专家：LinkedIn 出海品牌帖子</figcaption></figure>
+    <figure><img src="media/social-02-social.png" alt="社媒运营 Agent"/><figcaption>② 社媒运营专家：英文评论分析与回复</figcaption></figure>
+    <figure><img src="media/social-03-sales.png" alt="销售转化 Agent"/><figcaption>③ 销售转化专家：询盘回复与线索登记</figcaption></figure>
+  </div>
+
+  <h3>录屏（2 分 23 秒）</h3>
+  <video controls preload="metadata" poster="media/social-01-content.png">
+    <source src="media/glowlink-demo.mp4" type="video/mp4"/>
+    你的浏览器不支持 video 标签，可直接下载 <a href="media/glowlink-demo.mp4">media/glowlink-demo.mp4</a>。
+  </video>
+
+  <h3>技术栈</h3>
+  <table>
+    <tr><th>层</th><th>选型</th></tr>
+    <tr><td>编排</td><td>LangGraph Supervisor 多 Agent</td></tr>
+    <tr><td>模型</td><td>DeepSeek（演示态 Mock）</td></tr>
+    <tr><td>界面</td><td>Streamlit</td></tr>
+    <tr><td>交付</td><td>Dockerfile / compose（健康检查 <code>/_stcore/health</code>）</td></tr>
+  </table>
+</section>
+
+<section class="part wrap">
+  <h2>子项目二 · AI 电商换装视频生成</h2>
+  <p class="tag">Stage 1 商品图 + 模特图 → 换装结果；Stage 2 图生视频 → 展示短片</p>
+  <p>真实链路接入 OutfitAnyone 与万相（Seedance I2V）；演示模式 <code>--mode demo</code> 改为本地
+  Pillow 合成换装图 + ffmpeg 推近合成 6 秒短片，无需任何云账号即可端到端跑通。</p>
+
+  <div class="grid" style="margin-top:20px;">
+    <figure><img src="media/video-01-tryon.png" alt="换装成果"/><figcaption>① Stage 1 Mock 换装成果（720×1280）</figcaption></figure>
+    <figure><img src="media/video-02-frame.png" alt="生成视频画面前段"/><figcaption>② Stage 2 生成视频画面 · 前段</figcaption></figure>
+    <figure><img src="media/video-03-frame-late.png" alt="生成视频画面后段"/><figcaption>③ Stage 2 生成视频画面 · 后段</figcaption></figure>
+  </div>
+
+  <h3>录屏（2 分 04 秒）</h3>
+  <video controls preload="metadata" poster="media/video-01-tryon.png">
+    <source src="media/vidsgen-demo.mp4" type="video/mp4"/>
+    你的浏览器不支持 video 标签，可直接下载 <a href="media/vidsgen-demo.mp4">media/vidsgen-demo.mp4</a>。
+  </video>
+
+  <h3>技术栈</h3>
+  <table>
+    <tr><th>层</th><th>选型</th></tr>
+    <tr><td>图像处理</td><td>Pillow</td></tr>
+    <tr><td>视频合成</td><td>ffmpeg（zoompan）</td></tr>
+    <tr><td>真实链路</td><td>阿里云 OutfitAnyone / 万相 Seedance I2V</td></tr>
+    <tr><td>交付</td><td>Dockerfile / compose（内含 ffmpeg）</td></tr>
+  </table>
+</section>
+
+<section class="part wrap">
+  <h2>本机怎么跑</h2>
+  <pre>rem 子项目一（多 Agent 社媒）
+cd social-media-agent-demo && demo.cmd
+
+rem 子项目二（换装视频）
+cd video-generation-demo && demo.cmd</pre>
+  <p>子项目一打开 <code>http://127.0.0.1:8601</code>；子项目二在命令行直接产出 <code>output/final_showcase.mp4</code>。</p>
+</section>
+
+<footer class="wrap">
+  <p>仓库：<a href="https://github.com/star-nebula/job-demo">github.com/star-nebula/job-demo</a></p>
+  <p>页面只含演示用 Mock 数据与截图，不含任何真实个人信息。</p>
+</footer>
+</body>
+</html>
