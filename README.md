@@ -1,3 +1,5 @@
+> 在线演示：https://star-nebula.github.io/job-demo/
+
 # Job Demo AI Showcase
 
 这是一个基于JD并面向求职与项目展示的 AI Demo 作品集，汇总了两个可演示、可讲解、可扩展的项目，重点展示大模型、Agent、RAG、视频生成等在真实业务场景中的应用能力。
