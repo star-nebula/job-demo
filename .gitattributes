@@ -1,0 +1,3 @@
+# cmd.exe 对 LF 换行不友好：批处理首行/续行会被拆出乱码（如 '：DEMO_MODE' 不是内部或外部命令）。
+# 所有 .cmd 一律检出为 CRLF；仓库内仍以 LF 存储。
+*.cmd text eol=crlf

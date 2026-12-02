@@ -1,8 +1,10 @@
 @echo off
 chcp 65001 >nul
 setlocal
-REM 离线一键演示：DEMO_MODE=1 用确定性 Mock LLM，无需 DeepSeek Key、无需下载模型。
-REM 起 Streamlit UI（默认 8601 端口）。
+REM Offline one-click demo: DEMO_MODE=1 uses a deterministic Mock LLM,
+REM so no DeepSeek key and no model download are needed.
+REM Starts the Streamlit UI on port 8601.
+REM (Comments are ASCII on purpose: cmd.exe misparses non-ASCII lines after chcp 65001.)
 cd /d "%~dp0"
 set "DEMO_MODE=1"
 set "PYTHONIOENCODING=utf-8"
