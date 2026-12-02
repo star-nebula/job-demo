@@ -16,8 +16,11 @@ print(f"requests: {requests.__version__}")
 print(f"Exec:     {sys.executable}")
 print()
 
-API_KEY = "ark-2ade5dd0-e5aa-428e-8623-fc7288e5fa76-90d0b"
-BASE_URL = "https://ark.cn-beijing.volces.com/api/plan/v3"
+API_KEY = os.environ.get("JIMENG_API_KEY", "").strip()
+if not API_KEY:
+    print("跳过：未设置 JIMENG_API_KEY（本脚本不内置 key）。")
+    sys.exit(0)
+BASE_URL = os.environ.get("JIMENG_BASE_URL", "https://ark.cn-beijing.volces.com/api/plan/v3")
 HEADERS = {
     "Authorization": f"Bearer {API_KEY}",
     "Content-Type": "application/json",

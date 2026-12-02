@@ -2,20 +2,28 @@
 Seedance 2.0 多模态参考 V2V API 测试（历史调试脚本）
 =====================================================
 注意：
-1. 本脚本使用与项目 .env 不同的 API Key（开发期遗留），端点 /api/v3 对应标准 Key。
+1. API Key 从环境变量 JIMENG_API_KEY 读取；未设置则跳过，不内置任何 key。
 2. 项目当前默认 Seedance 1.5 Pro I2V 方案，不再走 V2V；此脚本仅作 V2V payload 参考。
 3. 端点选择结论（实测 2026-07，详见 README/docs）：
    - Agent Plan 套餐 Key -> /api/plan/v3（视频生成+视频理解均可）
    - 标准 Key            -> /api/v3
 """
 import json
+import os
+import sys
+
 import requests
 
 # 端点取决于 Key 类型；此处为开发期标准 Key 的写法
+API_KEY = os.environ.get("JIMENG_API_KEY", "").strip()
+if not API_KEY:
+    print("跳过：未设置 JIMENG_API_KEY（本脚本不内置 key）。")
+    sys.exit(0)
+
 url = "https://ark.cn-beijing.volces.com/api/v3/contents/generations/tasks"
 headers = {
     "Content-Type": "application/json",
-    "Authorization": "Bearer ark-983d7a8d-8aad-4219-a5fe-fc70f81466e3-cb2bf",
+    "Authorization": f"Bearer {API_KEY}",
 }
 
 payload = {

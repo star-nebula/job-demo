@@ -13,9 +13,13 @@ from pathlib import Path
 
 # 环境变量
 # 注意：端点取决于 Key 类型。Agent Plan Key 用 /api/plan/v3，标准 Key 用 /api/v3
-API_KEY = os.environ.get("JIMENG_API_KEY", "ark-983d7a8d-8aad-4219-a5fe-fc70f81466e3-cb2bf")
+API_KEY = os.environ.get("JIMENG_API_KEY", "").strip()
 BASE_URL = os.environ.get("JIMENG_BASE_URL", "https://ark.cn-beijing.volces.com/api/plan/v3")
 VIDEO_PATH = "job_data/模板视频.mp4"
+
+if not API_KEY:
+    print("跳过：未设置 JIMENG_API_KEY（本脚本不内置 key）。")
+    sys.exit(0)
 
 print("=" * 60)
 print("测试 Files API 上传视频")

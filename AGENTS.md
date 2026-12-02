@@ -63,4 +63,4 @@
 
 ## 四、已知偏差（待修，不计入放行）
 
-- `video-generation-demo/test/test_api_v2v.py`、`test_files_api.py`、`test_venv_post.py` 内硬编码了开发期 API Key，违反 3.5。修法：改为从环境变量读取，缺 Key 时跳过。修之前这三个文件不得用于任何真实调用。
+- ~~`video-generation-demo/test/` 三个脚本硬编码 API Key~~ —— 已于 2026-12-02 改为从 `JIMENG_API_KEY` 读取、缺 Key 时跳过。**但旧 Key 仍在 git 历史里（提交 `00256a7` 及之后），且远端是公开仓**：需在火山方舟控制台吊销/轮换对应 Key；是否清理历史（force push 公开仓，不可逆）由用户决定。在吊销完成前，这三个脚本不得用于任何真实调用。
