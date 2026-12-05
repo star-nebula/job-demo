@@ -49,6 +49,8 @@ demo.cmd            :: DEMO_MODE=1 起 Streamlit，默认 http://127.0.0.1:8601
 首次需先建演示 venv：`python -m venv .venv-demo && .venv-demo\Scripts\pip install -r requirements-demo.txt`
 （`requirements-demo.txt` 只含 Mock 链路所需的最小依赖，不装 torch/chromadb）。
 
+**注意**：分功能演示视频（`demo/media/01-content-production.mp4` 等三条）为 `DEMO_MODE=1` 的确定性 Mock 输出；RAG 混合检索与 MCP 工具调用需真实 Key 与本地模型，未在演示视频中展示。
+
 ### 3.0.2 跑演示脚本（三轮回放）
 
 ```bat

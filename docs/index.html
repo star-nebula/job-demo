@@ -47,13 +47,22 @@
   帖子、评论回复与销售话术，并保留跨轮记忆。演示模式用 <code>DEMO_MODE=1</code> 的 Mock LLM 替换真实模型，
   跳过 RAG/MCP/CRM 加载，三轮对话全程可复现。</p>
 
-  <div class="grid" style="margin-top:20px;">
-    <figure><img src="media/social-01-content.png" alt="内容创作 Agent"/><figcaption>① 内容创作专家：LinkedIn 出海品牌帖子</figcaption></figure>
-    <figure><img src="media/social-02-social.png" alt="社媒运营 Agent"/><figcaption>② 社媒运营专家：英文评论分析与回复</figcaption></figure>
-    <figure><img src="media/social-03-sales.png" alt="销售转化 Agent"/><figcaption>③ 销售转化专家：询盘回复与线索登记</figcaption></figure>
-  </div>
+  <h3>内容生产</h3>
+  <p class="tag">功能 1 · social-media-agent-demo</p>
+  <p>输入「3C 出海小团队要一条 LinkedIn 帖子」，ContentAgent 产出可直接发布的帖子与卖点说明。</p>
+  <video controls preload="metadata" src="media/social-01-content-production.mp4"></video>
 
-  <h3>录屏（2 分 23 秒）</h3>
+  <h3>社媒运营</h3>
+  <p class="tag">功能 2 · social-media-agent-demo</p>
+  <p>贴入一条英文评论（西语支持 + 定价），SocialAgent 判断意图、给出回复话术与下一步动作。</p>
+  <video controls preload="metadata" src="media/social-02-social-ops.mp4"></video>
+
+  <h3>销售转化</h3>
+  <p class="tag">功能 3 · social-media-agent-demo</p>
+  <p>客户私信询价并要试用，SalesAgent 输出线索等级 A、客户字段与 CRM 动作。</p>
+  <video controls preload="metadata" src="media/social-03-sales-conversion.mp4"></video>
+
+  <h3>完整长录屏（2 分 23 秒）</h3>
   <video controls preload="metadata" poster="media/social-01-content.png">
     <source src="media/glowlink-demo.mp4" type="video/mp4"/>
     你的浏览器不支持 video 标签，可直接下载 <a href="media/glowlink-demo.mp4">media/glowlink-demo.mp4</a>。
@@ -75,13 +84,17 @@
   <p>真实链路接入 OutfitAnyone 与万相（Seedance I2V）；演示模式 <code>--mode demo</code> 改为本地
   Pillow 合成换装图 + ffmpeg 推近合成 6 秒短片，无需任何云账号即可端到端跑通。</p>
 
-  <div class="grid" style="margin-top:20px;">
-    <figure><img src="media/video-01-tryon.png" alt="换装成果"/><figcaption>① Stage 1 Mock 换装成果（720×1280）</figcaption></figure>
-    <figure><img src="media/video-02-frame.png" alt="生成视频画面前段"/><figcaption>② Stage 2 生成视频画面 · 前段</figcaption></figure>
-    <figure><img src="media/video-03-frame-late.png" alt="生成视频画面后段"/><figcaption>③ Stage 2 生成视频画面 · 后段</figcaption></figure>
-  </div>
+  <h3>一键换装 + 成片</h3>
+  <p class="tag">功能 4 · video-generation-demo</p>
+  <p>终端实跑 <code>demo.cmd</code>（即 <code>main.py --mode demo</code>），本地合成换装图并由 ffmpeg 产出 6 秒竖屏成片。</p>
+  <video controls preload="metadata" src="media/video-04-offline-pipeline.mp4"></video>
 
-  <h3>录屏（2 分 04 秒）</h3>
+  <h3>真实换装 → 图生视频</h3>
+  <p class="tag">功能 5 · video-generation-demo</p>
+  <p>阿里云 OutfitAnyone 换装与万相图生视频需付费 Key，无法现场生成；本片回放已产出的真实产物，画面全程标注「历史真实产物回放」。</p>
+  <video controls preload="metadata" src="media/video-05-real-tryon-i2v.mp4"></video>
+
+  <h3>完整长录屏（2 分 04 秒）</h3>
   <video controls preload="metadata" poster="media/video-01-tryon.png">
     <source src="media/vidsgen-demo.mp4" type="video/mp4"/>
     你的浏览器不支持 video 标签，可直接下载 <a href="media/vidsgen-demo.mp4">media/vidsgen-demo.mp4</a>。
@@ -108,8 +121,9 @@ cd video-generation-demo && demo.cmd</pre>
 </section>
 
 <footer class="wrap">
-  <p>仓库：<a href="https://github.com/star-nebula/job-demo">github.com/star-nebula/job-demo</a></p>
-  <p>页面只含演示用 Mock 数据与截图，不含任何真实个人信息。</p>
+  <p>仓库：github.com/star-nebula/job-demo</p>
+  <p>RAG 混合检索与 MCP 工具调用需真实 Key 与本地模型，未在演示视频中展示。</p>
+  <p>页面只含演示用 Mock 数据与录屏，不含任何真实个人信息。</p>
 </footer>
 </body>
 </html>

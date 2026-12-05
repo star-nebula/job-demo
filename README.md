@@ -42,3 +42,19 @@ job-demo/
 └── README.md                  # 项目总览说明
 ```
 
+## 分功能演示视频
+
+在线页面：<https://star-nebula.github.io/job-demo/>（按两个子项目分节，一条视频一个功能）
+
+| 序号 | 功能 | 子项目 | 时长 | 文件 |
+|---|---|---|---|---|
+| 1 | 内容生产 | 社媒智能 Agent Demo | 28s | `social-media-agent-demo/demo/media/01-content-production.mp4` |
+| 2 | 社媒运营 | 社媒智能 Agent Demo | 32s | `social-media-agent-demo/demo/media/02-social-ops.mp4` |
+| 3 | 销售转化 | 社媒智能 Agent Demo | 35s | `social-media-agent-demo/demo/media/03-sales-conversion.mp4` |
+| 4 | 一键换装 + 成片 | AI 视频生成 Demo | 25s | `video-generation-demo/demo/media/04-offline-pipeline.mp4` |
+| 5 | 真实换装 → 图生视频 | AI 视频生成 Demo | 21s | `video-generation-demo/demo/media/05-real-tryon-i2v.mp4` |
+
+社媒三条为 `DEMO_MODE=1` 的确定性 Mock 输出，画面全程标注「演示态 Mock 输出」；
+第 5 条需付费云 API，回放已生成的真实产物，画面全程标注「历史真实产物回放，非本次实时生成」。
+RAG 混合检索与 MCP 工具调用需真实 Key 与本地模型，未在演示视频中展示。
+
