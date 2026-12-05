@@ -51,7 +51,7 @@ job-demo/
 | 1 | 内容生产 | 社媒智能 Agent Demo | 28s | `social-media-agent-demo/demo/media/01-content-production.mp4` |
 | 2 | 社媒运营 | 社媒智能 Agent Demo | 32s | `social-media-agent-demo/demo/media/02-social-ops.mp4` |
 | 3 | 销售转化 | 社媒智能 Agent Demo | 35s | `social-media-agent-demo/demo/media/03-sales-conversion.mp4` |
-| 4 | 一键换装 + 成片 | AI 视频生成 Demo | 25s | `video-generation-demo/demo/media/04-offline-pipeline.mp4` |
+| 4 | 一键换装 + 成片 | AI 视频生成 Demo | 24s | `video-generation-demo/demo/media/04-offline-pipeline.mp4` |
 | 5 | 真实换装 → 图生视频 | AI 视频生成 Demo | 21s | `video-generation-demo/demo/media/05-real-tryon-i2v.mp4` |
 
 社媒三条为 `DEMO_MODE=1` 的确定性 Mock 输出，画面全程标注「演示态 Mock 输出」；
